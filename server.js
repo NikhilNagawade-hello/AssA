@@ -1,0 +1,11 @@
+require('dotenv').config();
+const express = require('express');
+const connectDB = require('./config/db');
+const cors = require('cors');
+connectDB();
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use('/api/notes', require('./routes/notes'));
+app.use('/api/auth', require('./routes/auth'));
+app.listen(process.env.PORT, () => console.log(`Server on port ${process.env.PORT}`));
